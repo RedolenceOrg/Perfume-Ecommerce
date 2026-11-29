@@ -34,11 +34,11 @@ export default function ProfileHeader({ profile }: { profile: any }) {
     return (
         <div className="mb-12">
             {/* Top row — label + sign out */}
-            <div className="flex items-center justify-between mb-6">
-                <span className="font-label text-secondary text-sm tracking-[0.2em] uppercase block">Member Profile</span>
+            <div className="flex items-center justify-between gap-4 mb-6">
+                <span className="font-label text-secondary text-[11px] sm:text-sm tracking-[0.2em] uppercase block min-w-0">Member Profile</span>
                 <button
                     onClick={() => setLogoutModalOpen(true)}
-                    className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-outline hover:text-primary border border-outline-variant px-4 py-2 hover:border-primary transition-all active:scale-[0.98]"
+                    className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-outline hover:text-primary border border-outline-variant px-4 py-2 hover:border-primary transition-all active:scale-[0.98] shrink-0"
                 >
                     <span className="material-symbols-outlined text-sm">logout</span>
                     Sign Out
@@ -46,26 +46,26 @@ export default function ProfileHeader({ profile }: { profile: any }) {
             </div>
 
             {/* Username */}
-            <h1 className="font-display text-5xl md:text-6xl text-primary font-bold mb-8 tracking-tight">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-6xl text-primary font-bold mb-8 tracking-tight break-words min-w-0">
                 {profile.user.username}
             </h1>
 
             {/* Contact details — stacked in column */}
             <div className="flex flex-col space-y-4 text-outline mb-10">
-                <div className="flex items-center space-x-3">
-                    <span className="material-symbols-outlined text-sm flex-shrink-0">mail</span>
-                    <span className="font-body text-sm tracking-wide">{profile.user.email}</span>
+                <div className="flex items-start space-x-3 min-w-0">
+                    <span className="material-symbols-outlined text-sm flex-shrink-0 mt-0.5">mail</span>
+                    <span className="font-body text-sm tracking-wide min-w-0 break-words">{profile.user.email}</span>
                     {isVerified && (
-                        <span className="material-symbols-outlined text-sm text-secondary">verified</span>
+                        <span className="material-symbols-outlined text-sm text-secondary flex-shrink-0 mt-0.5">verified</span>
                     )}
                 </div>
-                <div className="flex items-center space-x-3">
-                    <span className="material-symbols-outlined text-sm flex-shrink-0">call</span>
-                    <span className="font-body text-sm tracking-wide">{profile.phone_number || "No phone number added"}</span>
+                <div className="flex items-start space-x-3 min-w-0">
+                    <span className="material-symbols-outlined text-sm flex-shrink-0 mt-0.5">call</span>
+                    <span className="font-body text-sm tracking-wide min-w-0 break-words">{profile.phone_number || "No phone number added"}</span>
                 </div>
-                <div className="flex items-center space-x-3">
-                    <span className="material-symbols-outlined text-sm flex-shrink-0">house</span>
-                    <span className="font-body text-sm tracking-wide">
+                <div className="flex items-start space-x-3 min-w-0">
+                    <span className="material-symbols-outlined text-sm flex-shrink-0 mt-0.5">house</span>
+                    <span className="font-body text-sm tracking-wide min-w-0 break-words">
                         {profile.place && profile.district
                             ? `${profile.place}, ${profile.district}`
                             : "No address added"}

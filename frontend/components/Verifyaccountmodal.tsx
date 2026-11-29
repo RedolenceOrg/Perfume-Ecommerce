@@ -83,7 +83,7 @@ export default function VerifyAccountModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-            <div className="bg-background border border-outline-variant w-full max-w-md p-8 relative">
+            <div className="bg-background border border-outline-variant w-full max-w-md p-8 relative max-h-[calc(100vh-2rem)] overflow-y-auto">
 
                 {/* Close button */}
                 <button
@@ -104,7 +104,7 @@ export default function VerifyAccountModal({
                         </h2>
                         <p className="font-body text-sm text-outline mb-6 leading-relaxed">
                             We'll send a one-time code to{" "}
-                            <span className="text-primary font-medium">{email}</span>.
+                            <span className="text-primary font-medium break-all">{email}</span>.
                             Verify to unlock member discounts and loyalty perks.
                         </p>
 
@@ -139,12 +139,12 @@ export default function VerifyAccountModal({
                         </h2>
                         <p className="font-body text-sm text-outline mb-6 leading-relaxed">
                             Check your inbox at{" "}
-                            <span className="text-primary font-medium">{email}</span> and
+                            <span className="text-primary font-medium break-all">{email}</span> and
                             enter the 6-digit code below.
                         </p>
 
                         {/* OTP inputs */}
-                        <div className="flex gap-2 justify-center mb-6">
+                        <div className="flex gap-1.5 sm:gap-2 justify-center mb-6">
                             {otp.map((digit, i) => (
                                 <input
                                     key={i}
@@ -155,7 +155,7 @@ export default function VerifyAccountModal({
                                     value={digit}
                                     onChange={(e) => handleOtpChange(i, e.target.value)}
                                     onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                                    className="w-12 h-14 text-center text-xl font-bold border border-outline-variant bg-surface-container text-primary focus:outline-none focus:border-primary transition-colors"
+                                    className="flex-1 min-w-0 max-w-[3rem] h-12 sm:h-14 text-center text-lg sm:text-xl font-bold border border-outline-variant bg-surface-container text-primary focus:outline-none focus:border-primary transition-colors"
                                 />
                             ))}
                         </div>
